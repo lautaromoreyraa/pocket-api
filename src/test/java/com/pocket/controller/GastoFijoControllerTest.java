@@ -16,6 +16,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.YearMonth;
+import java.time.ZoneId;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -32,6 +33,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @Transactional
 class GastoFijoControllerTest {
 
+    private static final ZoneId ZONA = ZoneId.of("America/Argentina/Buenos_Aires");
+
     @Autowired private MockMvc mockMvc;
     @Autowired private ObjectMapper objectMapper;
     @Autowired private CategoriaRepository categoriaRepository;
@@ -45,7 +48,7 @@ class GastoFijoControllerTest {
         servicios = categoriaRepository.save(Categoria.builder()
                 .nombre("Servicios").icono("plug").color("#8F887A").orden(1).build()).getId();
         token = obtenerToken("device-" + UUID.randomUUID());
-        periodo = YearMonth.now().toString();
+        periodo = YearMonth.now(ZONA).toString();
     }
 
 
@@ -226,7 +229,7 @@ class GastoFijoControllerTest {
         mockMvc.perform(post("/api/gastos-fijos/" + id + "/registrar")
                         .header("Authorization", "Bearer " + token)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(registro(YearMonth.now().plusMonths(1).toString(), "45000.00", UUID.randomUUID())))
+                        .content(registro(YearMonth.now(ZONA).plusMonths(1).toString(), "45000.00", UUID.randomUUID())))
                 .andExpect(status().isBadRequest());
     }
 
@@ -286,7 +289,7 @@ class GastoFijoControllerTest {
 
         assertThat(resumen(periodo).get("items").get(0).get("gastoId").isNull()).isFalse();
 
-        String siguiente = YearMonth.now().plusMonths(1).toString();
+        String siguiente = YearMonth.now(ZONA).plusMonths(1).toString();
         mockMvc.perform(get("/api/gastos?periodo=" + siguiente + "&credito=true")
                         .header("Authorization", "Bearer " + token))
                 .andExpect(jsonPath("$.length()").value(1))

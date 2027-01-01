@@ -7,7 +7,7 @@ On top of that, Pocket groups spending by category, flags **"ant expenses"** (sm
 **Live demo:** [pocket.lautaromoreyra.dev](https://pocket.lautaromoreyra.dev) · Mobile app: [pocket-frontend](https://github.com/lautaromoreyraa/pocket-frontend)
 
 ![Java](https://img.shields.io/badge/Java-21-007396?logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5-6DB33F?logo=springboot&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.1-6DB33F?logo=springboot&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-9-4479A1?logo=mysql&logoColor=white)
 ![Gemini](https://img.shields.io/badge/AI-Gemini_%7C_Groq-8E75B2?logo=googlegemini&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-256_passing-brightgreen)
